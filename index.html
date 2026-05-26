@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Profesional | Spesialis Jaringan & Frontend Developer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',    /* Slate 900 */
+                            card: '#1e293b',    /* Slate 800 */
+                            light: '#f8fafc',   /* Slate 50 */
+                            primary: '#6366f1', /* Indigo 500 */
+                            accent: '#0d9488',  /* Teal 600 */
+                            accentLight: '#ccfbf1' /* Teal 100 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['Fira Code', 'Courier New', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Efek scanline pada simulator CLI */
+        .cli-scanlines {
+            background: linear-gradient(
+                rgba(15, 23, 42, 0) 50%, 
+                rgba(0, 0, 0, 0.15) 50%
+            );
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 py-4 px-6 md:px-12 flex justify-between items-center transition-all duration-300 shadow-sm" id="navbar">
+        <div class="font-bold text-lg md:text-xl tracking-tight flex items-center gap-2 text-brand-dark">
+            <i class="fa-solid fa-network-wired text-brand-primary"></i>
+            <span>Portofolio <span class="text-xs font-semibold text-brand-accent border border-brand-accent px-2 py-0.5 rounded-full bg-brand-accentLight">Kabel & Kode</span></span>
+        </div>
+        
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex gap-8 font-medium text-sm text-slate-600">
+            <a href="#hero" class="hover:text-brand-primary transition-colors">Beranda</a>
+            <a href="#skills" class="hover:text-brand-primary transition-colors">Keahlian</a>
+            <a href="#experience" class="hover:text-brand-primary transition-colors">Pengalaman</a>
+            <a href="#blog" class="hover:text-brand-primary transition-colors">Dokumentasi</a>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="flex items-center gap-4">
+            <a href="#hero" onclick="openContactModal()" class="bg-brand-primary text-white px-4 py-2 rounded-lg font-semibold text-xs tracking-wider hover:bg-brand-primary/90 transition-all shadow-sm">
+                Hubungi Saya
+            </a>
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-2xl text-brand-dark focus:outline-none">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-30 bg-white flex flex-col justify-center items-center gap-8 text-xl font-medium text-slate-800 hidden">
+        <a href="#hero" onclick="toggleMobileMenu()" class="hover:text-brand-primary transition-colors">Beranda</a>
+        <a href="#skills" onclick="toggleMobileMenu()" class="hover:text-brand-primary transition-colors">Keahlian Teknik</a>
+        <a href="#experience" onclick="toggleMobileMenu()" class="hover:text-brand-primary transition-colors">Pengalaman Kerja</a>
+        <a href="#blog" onclick="toggleMobileMenu()" class="hover:text-brand-primary transition-colors">Dokumentasi Blog</a>
+        <button onclick="toggleMobileMenu(); openContactModal();" class="mt-4 bg-brand-primary text-white px-8 py-3 rounded-xl text-base font-semibold">
+            <i class="fa-solid fa-paper-plane mr-2"></i>Kirim Pesan
+        </button>
+    </div>
+
+    <!-- Section 1: Hero Section -->
+    <section id="hero" class="min-h-screen flex flex-col justify-center items-center px-6 pt-24 md:pt-32 pb-16 relative overflow-hidden bg-gradient-to-b from-slate-50 to-white">
+        <!-- Background decorative grid -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-60"></div>
+
+        <div class="max-w-6xl w-full grid lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Left Side: Professional Headline -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 bg-indigo-50 px-4 py-2 border border-indigo-200 rounded-full text-xs font-semibold tracking-wider text-brand-primary">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>TERSEDIA UNTUK KOLABORASI TEKNIS</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand-dark leading-tight tracking-tight">
+                    Membangun Infrastruktur <span class="text-brand-primary">Jaringan</span> & <span class="text-brand-accent">Web Modern</span>
+                </h1>
+                
+                <p class="text-base md:text-lg leading-relaxed text-slate-600 max-w-xl mx-auto lg:mx-0">
+                    Selamat datang di portofolio saya. Platform ini dirancang untuk mendokumentasikan dedikasi saya dalam merancang infrastruktur jaringan yang aman dan andal, serta mengimplementasikannya ke dalam visualisasi web frontend yang bersih, fungsional, dan responsif.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                    <button onclick="openContactModal()" class="bg-brand-primary text-white border border-brand-primary px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-brand-primary/95 hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> Ikuti / Hubungi Saya
+                    </button>
+                    <a href="#skills" class="border border-slate-300 text-slate-700 px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-slate-50 transition-all text-center">
+                        Pelajari Keahlian
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Interactive CLI Terminal -->
+            <div class="lg:col-span-5 w-full">
+                <div class="w-full bg-brand-dark rounded-2xl p-1 border border-slate-700 shadow-2xl relative">
+                    <!-- Terminal Header -->
+                    <div class="flex items-center justify-between px-4 py-2.5 border-b border-slate-800">
+                        <div class="flex gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500/90"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                        </div>
+                        <span class="font-mono text-xs text-slate-400 font-medium"><i class="fa-solid fa-terminal mr-1"></i> console-session.sh</span>
+                        <div class="w-4"></div>
+                    </div>
+                    <!-- Terminal Screen -->
+                    <div class="p-5 font-mono text-xs md:text-sm text-slate-300 space-y-3 h-80 overflow-y-auto relative cli-scanlines" id="terminal-screen">
+                        <div>[Inisialisasi Sistem Selesai...]</div>
+                        <div>Sistem Operasi Konsol Portofolio v2.1.0</div>
+                        <div>Ketik <span class="text-brand-primary font-bold underline cursor-pointer" onclick="runCliCommand('help')">'help'</span> untuk melihat daftar instruksi jaringan.</div>
+                        <div class="pt-2 text-slate-500"># Integrasi infrastruktur jaringan dan pengembangan antarmuka web.</div>
+                        
+                        <!-- Output dari input user -->
+                        <div id="cli-output" class="space-y-2"></div>
+
+                        <!-- Command Input -->
+                        <div class="flex items-center gap-1.5 text-teal-400">
+                            <span>user@host:~$</span>
+                            <input type="text" id="terminal-input" class="bg-transparent border-none outline-none text-teal-400 font-mono w-full focus:ring-0" autofocus placeholder="ketik perintah di sini..." onkeydown="handleCliInput(event)">
+                        </div>
+                    </div>
+                    <!-- Terminal Action Badges -->
+                    <div class="bg-slate-900/50 p-3 rounded-b-xl border-t border-slate-800 flex flex-wrap gap-2 justify-center">
+                        <button onclick="runCliCommand('ping')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold tracking-wider px-3 py-1.5 rounded transition-all">
+                            Ping Gateway
+                        </button>
+                        <button onclick="runCliCommand('skills')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold tracking-wider px-3 py-1.5 rounded transition-all">
+                            Pindai Skill
+                        </button>
+                        <button onclick="runCliCommand('clear')" class="bg-slate-800 hover:bg-rose-950 hover:text-rose-200 text-slate-300 text-[10px] font-bold tracking-wider px-3 py-1.5 rounded transition-all">
+                            Bersihkan Konsol
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-1 opacity-50 hover:opacity-100 transition-opacity">
+            <span class="text-xs font-semibold uppercase tracking-widest text-slate-500">Gulir ke Bawah</span>
+            <i class="fa-solid fa-chevron-down animate-bounce text-brand-primary"></i>
+        </div>
+    </section>
+
+    <!-- Section 2: Skill Section -->
+    <section id="skills" class="py-24 px-6 md:px-20 bg-white border-y border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+                <div>
+                    <span class="font-semibold text-brand-primary text-sm uppercase tracking-wider block mb-2">Kompetensi Teknis</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-brand-dark tracking-tight">Keahlian & Spesialisasi</h2>
+                </div>
+                <p class="text-base text-slate-600 max-w-md leading-relaxed">
+                    Saya mengintegrasikan kecakapan fisik dan logis pada lapisan infrastruktur jaringan dengan keahlian dalam merancang antarmuka aplikasi web yang terstruktur.
+                </p>
+            </div>
+
+            <!-- Skill Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Skill 1: Cisco Systems -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 text-xl font-bold mb-6 group-hover:bg-brand-primary group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Sistem Cisco</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Konfigurasi dan manajemen Routing (OSPF, BGP), Switching (VLAN, STP), serta keamanan Access Control List (ACL) untuk menjamin kelancaran lalu lintas data jaringan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/60 flex justify-between items-center">
+                        <span class="text-xs font-semibold text-brand-primary">Standardisasi</span>
+                        <span class="text-xs font-mono font-bold px-2 py-1 bg-white rounded border border-slate-200 text-slate-700">Setara CCNA</span>
+                    </div>
+                </div>
+
+                <!-- Skill 2: Mikrotik RouterOS -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-brand-accent text-xl font-bold mb-6 group-hover:bg-brand-accent group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">MikroTik OS</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Implementasi manajemen lebar pita (Bandwidth Management via Queue Tree & PCQ), pengaturan Firewall Filter, Hotspot Gateway, serta konfigurasi VPN antar-kantor cabang.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/60 flex justify-between items-center">
+                        <span class="text-xs font-semibold text-brand-accent">Kompetensi</span>
+                        <span class="text-xs font-mono font-bold px-2 py-1 bg-white rounded border border-slate-200 text-slate-700">MTCNA & MTCRE</span>
+                    </div>
+                </div>
+
+                <!-- Skill 3: Kabel & Infrastruktur Fisik -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center text-amber-600 text-xl font-bold mb-6 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">Infrastruktur Fisik</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Perancangan jalur kabel UTP (Cat5e/Cat6) dan Fiber Optic (termasuk teknik Splicing), tata kelola Rack Server yang estetik, serta implementasi standar K3 kelistrikan jaringan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/60 flex justify-between items-center">
+                        <span class="text-xs font-semibold text-amber-600">Physical Layer</span>
+                        <span class="text-xs font-mono font-bold px-2 py-1 bg-white rounded border border-slate-200 text-slate-700">Rapih & Standar</span>
+                    </div>
+                </div>
+
+                <!-- Skill 4: HTML & Tailwind CSS -->
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 text-xl font-bold mb-6 group-hover:bg-sky-500 group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-brand-dark mb-2">HTML & Tailwind</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Pengembangan antarmuka web semantik berbasis standar HTML5 dan implementasi sistem utilitas Tailwind CSS untuk menjamin fungsionalitas visual yang cepat serta responsif.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/60 flex justify-between items-center">
+                        <span class="text-xs font-semibold text-sky-600">Frontend Utama</span>
+                        <span class="text-xs font-mono font-bold px-2 py-1 bg-white rounded border border-slate-200 text-slate-700">Akurasi Piksel</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Informational Box -->
+            <div class="mt-12 bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl text-brand-primary"><i class="fa-solid fa-circle-info"></i></span>
+                    <div>
+                        <h4 class="font-bold text-base md:text-lg text-brand-dark">Mengapa Mengintegrasikan Jaringan dengan Frontend?</h4>
+                        <p class="text-sm text-slate-600">Banyak aplikasi pemantau infrastruktur (monitoring tools) memiliki tampilan bawaan yang kaku. Dengan keterampilan gabungan ini, saya mampu membangun dasbor pemantau jaringan yang dinamis dan modern.</p>
+                    </div>
+                </div>
+                <button onclick="openContactModal()" class="w-full md:w-auto bg-brand-primary text-white hover:bg-brand-primary/90 font-bold px-6 py-3 rounded-xl transition-all whitespace-nowrap text-sm">
+                    Mulai Diskusi Proyek
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Experience Section -->
+    <section id="experience" class="py-24 px-6 md:px-20 bg-slate-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="font-semibold text-brand-primary text-sm uppercase tracking-wider block mb-2">Rekam Jejak</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-brand-dark tracking-tight">Pengalaman Kerja</h2>
+                <div class="w-16 h-1 bg-brand-primary mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Timeline Structure -->
+            <div class="relative border-l-2 border-slate-300 ml-4 md:ml-32 space-y-16">
+                
+                <!-- Experience Item 1 -->
+                <div class="relative pl-8 group">
+                    <!-- Date Badge (Desktop Left, Mobile Top) -->
+                    <div class="md:absolute md:-left-40 md:top-0 md:w-32 md:text-right hidden md:block">
+                        <span class="text-xs font-bold text-brand-primary">Jul 2024 - Sekarang</span>
+                        <p class="text-xs font-mono text-slate-400">Penuh Waktu</p>
+                    </div>
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-brand-primary group-hover:scale-125 transition-transform duration-300"></div>
+                    
+                    <div>
+                        <!-- Mobile Date -->
+                        <span class="text-xs font-bold text-brand-primary md:hidden block mb-1">Jul 2024 - Sekarang</span>
+                        <h3 class="text-xl md:text-2xl font-bold text-brand-dark">Network & Frontend Support Engineer</h3>
+                        <p class="text-sm font-medium text-slate-500 mb-4">PT Nusantara Digital Sentosa</p>
+                        <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                            Bertanggung jawab mengelola optimasi perutean inti (routing core) pada infrastruktur kantor cabang. Selain merancang tabel perutean OSPF dan jaringan VLAN Cisco, saya juga dipercaya membangun dasbor internal pemantau beban jaringan menggunakan integrasi HTML, JavaScript murni, dan kerangka CSS Tailwind.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md font-medium">Cisco IOS</span>
+                            <span class="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md font-medium">VLAN Routing</span>
+                            <span class="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md font-medium">Tailwind Admin Panel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="relative pl-8 group">
+                    <!-- Date Badge -->
+                    <div class="md:absolute md:-left-40 md:top-0 md:w-32 md:text-right hidden md:block">
+                        <span class="text-xs font-bold text-slate-500">Agt 2022 - Jun 2024</span>
+                        <p class="text-xs font-mono text-slate-400">Kontrak</p>
+                    </div>
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-slate-300 group-hover:scale-125 transition-transform duration-300"></div>
+                    
+                    <div>
+                        <!-- Mobile Date -->
+                        <span class="text-xs font-bold text-slate-500 md:hidden block mb-1">Agt 2022 - Jun 2024</span>
+                        <h3 class="text-xl md:text-2xl font-bold text-brand-dark">Staf Infrastruktur & Integrasi IT</h3>
+                        <p class="text-sm font-medium text-slate-500 mb-4">Global Network Solution & Co.</p>
+                        <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                            Menangani instalasi fisik kabel Fiber Optic (splicing) serta manajemen tata ruang perangkat pada pusat data klien. Mengonfigurasi distribusi lebar pita internet melalui sistem MikroTik dan mengustomisasi antarmuka portal otentikasi jaringan nirkabel (Hotspot captive portal) agar sepenuhnya responsif.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md font-medium">MikroTik RouterOS</span>
+                            <span class="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md font-medium">FO Splicing</span>
+                            <span class="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md font-medium">Captive Portal UI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="relative pl-8 group">
+                    <!-- Date Badge -->
+                    <div class="md:absolute md:-left-40 md:top-0 md:w-32 md:text-right hidden md:block">
+                        <span class="text-xs font-bold text-slate-500">Jan 2021 - Jul 2022</span>
+                        <p class="text-xs font-mono text-slate-400">Lepas / Mandiri</p>
+                    </div>
+                    <!-- Timeline Dot -->
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white border-2 border-slate-300 group-hover:scale-125 transition-transform duration-300"></div>
+                    
+                    <div>
+                        <!-- Mobile Date -->
+                        <span class="text-xs font-bold text-slate-500 md:hidden block mb-1">Jan 2021 - Jul 2022</span>
+                        <h3 class="text-xl md:text-2xl font-bold text-brand-dark">Teknisi Jaringan & Pengembang Web Independen</h3>
+                        <p class="text-sm font-medium text-slate-500 mb-4">Praktisi Mandiri</p>
+                        <p class="text-sm md:text-base text-slate-600 leading-relaxed">
+                            Membantu UMKM dan komunitas lokal dalam membangun infrastruktur jaringan area lokal (LAN) skala kecil, sekaligus membuat halaman web pemasaran statis yang dioptimalkan dengan struktur HTML5 dan kustomisasi gaya menggunakan Tailwind CSS.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md font-medium">Cabling LAN</span>
+                            <span class="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md font-medium">Desain Web Statis</span>
+                            <span class="text-xs bg-white border border-slate-200 text-slate-600 px-2.5 py-1 rounded-md font-medium">Optimasi Layout</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Blog Section -->
+    <section id="blog" class="py-24 px-6 md:px-20 bg-brand-dark text-white border-t border-slate-800">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="font-semibold text-brand-accent text-sm uppercase tracking-wider block mb-2">Catatan Teknis</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight">Dokumentasi & Blog</h2>
+                <p class="mt-4 text-sm md:text-base text-slate-400 max-w-xl mx-auto">
+                    Kumpulan catatan berkala mengenai pemecahan masalah jaringan komputer, panduan integrasi, serta ulasan pengembangan web frontend.
+                </p>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Blog Post 1 -->
+                <article class="bg-brand-card rounded-2xl border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-slate-700 hover:shadow-2xl hover:scale-[1.01] transition-all duration-300">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80" alt="Crimping Cable" class="w-full h-full object-cover opacity-80" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=Infrastruktur+Serat+Optik'">
+                            <span class="absolute top-4 left-4 bg-brand-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">Kabel & Perangkat Keras</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-brand-accent">24 April 2026</span>
+                            <h3 class="text-lg md:text-xl font-bold mt-2 mb-3 leading-tight text-white hover:text-brand-primary cursor-pointer" onclick="openBlogModal('blog1')">
+                                Analisis Akurasi Splicing Kabel Fiber Optic pada Jaringan Backbone
+                            </h3>
+                            <p class="text-sm text-slate-400 line-clamp-3">
+                                Meninjau parameter kerugian daya (dB Loss) yang terjadi selama proses penyambungan serat kaca, serta solusi meminimalkan degradasi transmisi cahaya pada jarak jauh.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openBlogModal('blog1')" class="text-brand-accent hover:text-brand-primary text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Blog Post 2 -->
+                <article class="bg-brand-card rounded-2xl border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-slate-700 hover:shadow-2xl hover:scale-[1.01] transition-all duration-300">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&q=80" alt="Tailwind Dashboard" class="w-full h-full object-cover opacity-80" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=Dasbor+Tailwind+CSS'">
+                            <span class="absolute top-4 left-4 bg-teal-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">Frontend</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-brand-accent">11 Maret 2026</span>
+                            <h3 class="text-lg md:text-xl font-bold mt-2 mb-3 leading-tight text-white hover:text-brand-primary cursor-pointer" onclick="openBlogModal('blog2')">
+                                Membangun Dasbor Monitoring Server yang Responsif dengan Tailwind CSS
+                            </h3>
+                            <p class="text-sm text-slate-400 line-clamp-3">
+                                Langkah praktis merancang antarmuka pemantauan utilisasi CPU, konsumsi RAM, dan visualisasi aktivitas port ethernet menggunakan tata letak grid dan utilitas Tailwind.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openBlogModal('blog2')" class="text-brand-accent hover:text-brand-primary text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Blog Post 3 -->
+                <article class="bg-brand-card rounded-2xl border border-slate-800 overflow-hidden flex flex-col justify-between hover:border-slate-700 hover:shadow-2xl hover:scale-[1.01] transition-all duration-300">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Server Room" class="w-full h-full object-cover opacity-80" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=Pemecahan+Masalah+Jaringan'">
+                            <span class="absolute top-4 left-4 bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">Infrastruktur</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-semibold text-brand-accent">20 Februari 2026</span>
+                            <h3 class="text-lg md:text-xl font-bold mt-2 mb-3 leading-tight text-white hover:text-brand-primary cursor-pointer" onclick="openBlogModal('blog3')">
+                                Analisis dan Mitigasi Masalah Routing Loop pada Protokol OSPF
+                            </h3>
+                            <p class="text-sm text-slate-400 line-clamp-3">
+                                Dokumentasi teknis penanganan peningkatan latensi jaringan (ping spike) akibat anomali perutean dinamis, serta langkah penyetelan metrik prioritas yang tepat.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="openBlogModal('blog3')" class="text-brand-accent hover:text-brand-primary text-xs font-bold uppercase tracking-wider flex items-center gap-2">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Bottom Note -->
+            <div class="mt-16 text-center">
+                <p class="italic text-base text-slate-400">"Kestabilan perutean data dan keindahan struktur kode adalah fondasi dari sebuah aplikasi web yang andal."</p>
+                <div class="w-12 h-0.5 bg-brand-primary mx-auto mt-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="py-12 bg-white border-t border-slate-200 text-center px-6 text-brand-dark">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <h3 class="font-bold text-lg tracking-wider">Portofolio Profesional Terpadu</h3>
+            
+            <div class="flex justify-center gap-6 text-lg">
+                <a href="#" onclick="openContactModal(); return false;" class="text-slate-500 hover:text-brand-primary transition-colors"><i class="fa-brands fa-github"></i></a>
+                <a href="#" onclick="openContactModal(); return false;" class="text-slate-500 hover:text-brand-primary transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" onclick="openContactModal(); return false;" class="text-slate-500 hover:text-brand-primary transition-colors"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" onclick="openContactModal(); return false;" class="text-slate-500 hover:text-brand-primary transition-colors"><i class="fa-regular fa-envelope"></i></a>
+            </div>
+
+            <div class="h-[1px] bg-slate-200 w-24 mx-auto"></div>
+            
+            <p class="text-xs uppercase tracking-widest font-semibold text-slate-400">
+                &copy; 2026 Portofolio Profesional. Dikembangkan dengan HTML5, Tailwind CSS, & JavaScript.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Contact Modal -->
+    <div id="contact-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 backdrop-blur-sm hidden p-4">
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 max-w-md w-full relative shadow-2xl">
+            <button onclick="closeContactModal()" class="absolute top-4 right-4 text-2xl text-slate-400 hover:text-slate-600 focus:outline-none">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="text-center space-y-4">
+                <div class="w-16 h-16 bg-brand-accentLight border border-brand-accent/20 rounded-full flex items-center justify-center text-3xl mx-auto">
+                    <i class="fa-regular fa-envelope text-brand-accent"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-brand-dark">Konektivitas Kontak</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Jika Anda memiliki pertanyaan mengenai implementasi infrastruktur jaringan komputer atau memerlukan pengembang antarmuka web, silakan hubungi saya melalui jalur resmi di bawah ini.
+                </p>
+
+                <!-- Copy Email Field -->
+                <div class="bg-slate-50 border border-slate-200 p-2.5 rounded-xl flex items-center justify-between gap-2">
+                    <span class="font-mono text-xs overflow-hidden text-ellipsis whitespace-nowrap text-slate-700" id="contact-link">kontak@portofolionetdev.net</span>
+                    <button onclick="copyContactText()" class="bg-brand-primary hover:bg-brand-primary/95 text-white font-semibold text-xs px-3 py-2 rounded-lg transition-all whitespace-nowrap">
+                        Salin Email
+                    </button>
+                </div>
+                <p id="copy-toast" class="text-xs text-emerald-600 font-bold hidden"><i class="fa-solid fa-circle-check"></i> Alamat surel berhasil disalin ke papan klip!</p>
+
+                <!-- Professional Network Social Icons -->
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <a href="https://github.com" target="_blank" class="flex items-center justify-center gap-2 border border-slate-200 p-2.5 rounded-xl hover:bg-slate-50 transition-all text-xs font-semibold text-slate-700">
+                        <i class="fa-brands fa-github text-base"></i> GitHub
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="flex items-center justify-center gap-2 border border-slate-200 p-2.5 rounded-xl hover:bg-slate-50 transition-all text-xs font-semibold text-slate-700">
+                        <i class="fa-brands fa-linkedin text-base text-blue-700"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Blog Reader Modal -->
+    <div id="blog-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 backdrop-blur-sm hidden p-4">
+        <div class="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 max-w-2xl w-full max-h-[85vh] overflow-y-auto relative shadow-2xl">
+            <button onclick="closeBlogModal()" class="absolute top-4 right-4 text-2xl text-slate-400 hover:text-slate-600 focus:outline-none">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div id="blog-modal-content" class="space-y-4">
+                <!-- Konten blog diinjeksikan secara dinamis melalui skrip -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Interactive Script -->
+    <script>
+        // Inisialisasi simulator terminal interaktif
+        const terminalScreen = document.getElementById('terminal-screen');
+        const cliOutput = document.getElementById('cli-output');
+        const terminalInput = document.getElementById('terminal-input');
+
+        const cliDatabase = {
+            help: `
+<div class="text-brand-primary font-bold">🛠️ DAFTAR INSTRUKSI SISTEM YANG TERSEDIA:</div>
+<div>- <span class="text-white">skills</span>   : Menampilkan klasifikasi detail seluruh keahlian teknis saya.</div>
+<div>- <span class="text-white">ping</span>     : Melakukan verifikasi konektivitas ke server gateway internal.</div>
+<div>- <span class="text-white">about</span>    : Menampilkan penjelasan latar belakang profesional saya.</div>
+<div>- <span class="text-white">clear</span>    : Membersihkan riwayat terminal dari layar saat ini.</div>`,
+            skills: `
+<div class="text-teal-400 font-bold">Memindai jalur antarmuka konsol dan modul terpasang...</div>
+<div class="grid grid-cols-2 gap-2 text-xs pt-1">
+  <div>🔧 [Sistem Cisco] : OSPF Routing, VLAN, ACL Security</div>
+  <div>🔧 [MikroTik]     : Management Queue Tree, Tunneling</div>
+  <div>🖥️ [HTML & CSS]   : Standardisasi W3C, Tailwind Utility</div>
+  <div>🔧 [Instalasi]    : Fiber Optic Splicing, Cabling RJ-45</div>
+</div>
+<div class="text-brand-primary font-bold pt-1">Semua sistem berfungsi optimal dan terintegrasi dengan baik.</div>`,
+            ping: `
+<div>Mengirim paket ICMP Echo Request ke gateway-jaringan (192.168.1.1) sebanyak 56 byte data.</div>
+<div class="text-teal-400">Balasan dari 192.168.1.1: icmp_seq=1 ttl=64 waktu=0.45 ms</div>
+<div class="text-teal-400">Balasan dari 192.168.1.1: icmp_seq=2 ttl=64 waktu=0.52 ms</div>
+<div class="text-teal-400">Balasan dari 192.168.1.1: icmp_seq=3 ttl=64 waktu=0.48 ms</div>
+<div class="text-brand-primary font-bold">--- Statistik Transmisi Ping Jaringan ---</div>
+<div>3 paket dikirim, 3 paket diterima, 0% paket hilang, total waktu transmisi 2002ms</div>
+<div class="text-slate-300">Indikator konektivitas stabil tanpa adanya degradasi paket data.</div>`,
+            about: `
+<div class="text-brand-primary font-bold">Spesifikasi Profesional:</div>
+<div>Saya mengombinasikan keahlian sistem jaringan komputer infrastruktur <span class="text-white">(Network Engineer)</span> dengan pengembangan sisi klien <span class="text-white">(Frontend Developer)</span>. Integrasi ini mempermudah penciptaan aplikasi visual manajemen jaringan yang efisien bagi industri modern.</div>`
+        };
+
+        function handleCliInput(event) {
+            if (event.key === 'Enter') {
+                const command = terminalInput.value.trim().toLowerCase();
+                if (command) {
+                    executeCommand(command);
+                }
+                terminalInput.value = '';
+            }
+        }
+
+        function runCliCommand(command) {
+            executeCommand(command);
+        }
+
+        function executeCommand(cmd) {
+            const commandLine = `<div class="text-teal-400">user@host:~$ <span class="text-white">${cmd}</span></div>`;
+            let response = '';
+
+            if (cmd === 'clear') {
+                cliOutput.innerHTML = '';
+                return;
+            } else if (cliDatabase[cmd]) {
+                response = `<div>${cliDatabase[cmd]}</div>`;
+            } else {
+                response = `<div class="text-rose-400">Kesalahan: Instruksi '${cmd}' tidak dikenali. Ketik <span class="text-white underline cursor-pointer" onclick="runCliCommand('help')">'help'</span> untuk panduan.</div>`;
+            }
+
+            cliOutput.innerHTML += commandLine + response;
+            // Scroll otomatis ke bawah
+            setTimeout(() => {
+                terminalScreen.scrollTop = terminalScreen.scrollHeight;
+            }, 50);
+        }
+
+        // Fungsi mengontrol visibilitas menu navigasi seluler
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuIcon.classList.add('fa-bars');
+                menuIcon.classList.remove('fa-xmark');
+            }
+        }
+
+        // Salin alamat surel menggunakan metode fallback yang aman
+        function copyContactText() {
+            const textToCopy = "kontak@portofolionetdev.net";
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = textToCopy;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copy-toast');
+                toast.classList.remove('hidden');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            } catch (err) {
+                console.error('Penyalinan gagal: ', err);
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+
+        // Logika Kontrol Modul Dialog / Modal
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+        }
+
+        // Database konten artikel blog
+        const blogData = {
+            blog1: {
+                tag: "Kabel & Perangkat Keras",
+                date: "24 April 2026",
+                title: "Analisis Akurasi Splicing Kabel Fiber Optic pada Jaringan Backbone",
+                content: `
+                    <p class="font-semibold text-brand-primary">"Proses penyambungan serat kaca menggunakan alat peleburan (fusion splicer) memerlukan akurasi mikrometer untuk menghindari degradasi daya transmisi."</p>
+                    <p class="text-slate-600">Proses instalasi jalur transmisi data berkapasitas tinggi berbasis Fiber Optic menuntut ketelitian tinggi pada titik sambung fisik (splicing). Setiap kesalahan pemotongan (cleaving angle) atau adanya kontaminasi debu dapat memicu peningkatan redaman daya sinyal optik yang signifikan.</p>
+                    <p class="text-slate-600">Dalam dokumentasi teknis ini, saya merangkum prosedur pembersihan core serat menggunakan alkohol berkadar minimal 95%, pemotongan sudut dengan tingkat kepresisian tinggi, hingga analisis grafis hasil redaman di bawah ambang batas standar industri, yaitu maksimal sebesar <strong class="text-emerald-600">0.03 dB per sambungan</strong>.</p>
+                    <p class="text-slate-600">Melalui hasil pengukuran berkelanjutan menggunakan OTDR (Optical Time Domain Reflectometer), kami dapat memastikan bahwa jaringan backbone gedung yang baru dipasang mampu beroperasi dalam performa puncak tanpa risiko kehilangan paket data transmisi.</p>
+                `
+            },
+            blog2: {
+                tag: "Frontend",
+                date: "11 Maret 2026",
+                title: "Membangun Dasbor Monitoring Server yang Responsif dengan Tailwind CSS",
+                content: `
+                    <p class="font-semibold text-brand-accent">"Menghubungkan visualisasi data fungsional dengan antarmuka pengguna yang bersih untuk kemudahan pemantauan secara langsung."</p>
+                    <p class="text-slate-600">Antarmuka perangkat pemantauan jaringan konvensional sering kali memiliki keterbatasan dalam segi fleksibilitas visual dan keterbacaan pada perangkat seluler. Sebagai solusinya, dikembangkan dasbor modern berbasis web.</p>
+                    <p class="text-slate-600">Dengan memanfaatkan sistem grid bawaan dari Tailwind CSS, dasbor ini menyajikan visualisasi data beban CPU, penggunaan memori RAM, dan indikator aktivitas lalu lintas data ethernet secara real-time. Penambahan transisi CSS yang mulus juga mempermudah teknisi lapangan dalam mengidentifikasi masalah lebih cepat.</p>
+                    <p class="text-slate-600">Dasbor ini dirancang menggunakan standar kemudahan akses aksesibilitas (A11y) sehingga responsif saat diakses melalui ponsel pintar milik administrator jaringan saat melakukan pengecekan mendesak di luar server room.</p>
+                `
+            },
+            blog3: {
+                tag: "Infrastruktur",
+                date: "20 Februari 2026",
+                title: "Analisis dan Mitigasi Masalah Routing Loop pada Protokol OSPF",
+                content: `
+                    <p class="font-semibold text-rose-600">"Konfigurasi tabel dinamis OSPF (Open Shortest Path First) yang tidak sinkron dapat memicu beban kerja CPU router melonjak drastis."</p>
+                    <p class="text-slate-600">Masalah kelumpuhan jaringan area lokal yang disebabkan oleh anomali loop perutean (routing loop) sering kali terjadi akibat kesalahan penentuan prioritas metrik pada router sekunder yang bertindak sebagai cadangan.</p>
+                    <p class="text-slate-600">Melalui dokumentasi analisis jaringan ini, saya memaparkan langkah pelacakan anomali menggunakan perintah penelusuran rute dan penyaringan tabel perutean OSPF. Melalui pengubahan nilai prioritas interface (OSPF Cost Metric) dan pendefinisian Router ID yang unik secara statis, masalah pemantulan paket data dapat ditanggulangi dengan cepat.</p>
+                    <p class="text-slate-600">Hasil dari mitigasi ini mengembalikan waktu tunda pengiriman paket (latensi) ke tingkat semula, yaitu di bawah <strong class="text-emerald-600">1 milidetik</strong>, serta memulihkan utilitas beban kerja CPU router ke ambang aman di bawah 15%.</p>
+                `
+            }
+        };
+
+        function openBlogModal(id) {
+            const modal = document.getElementById('blog-modal');
+            const contentContainer = document.getElementById('blog-modal-content');
+            const data = blogData[id];
+
+            if (data) {
+                contentContainer.innerHTML = `
+                    <span class="bg-brand-primary text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-md inline-block">${data.tag}</span>
+                    <p class="text-xs text-slate-500 pt-2 font-semibold">${data.date} • Ditulis oleh Administrator</p>
+                    <h3 class="text-2xl md:text-3xl font-extrabold text-brand-dark">${data.title}</h3>
+                    <hr class="border-slate-200 my-4">
+                    <div class="space-y-4 text-sm md:text-base leading-relaxed text-slate-600">
+                        ${data.content}
+                    </div>
+                `;
+                modal.classList.remove('hidden');
+            }
+        }
+
+        function closeBlogModal() {
+            document.getElementById('blog-modal').classList.add('hidden');
+        }
+
+        // Menutup jendela modal ketika pengguna mengeklik di luar area konten utama
+        window.onclick = function(event) {
+            const contactModal = document.getElementById('contact-modal');
+            const blogModal = document.getElementById('blog-modal');
+            if (event.target == contactModal) {
+                closeContactModal();
+            }
+            if (event.target == blogModal) {
+                closeBlogModal();
+            }
+        }
+
+        // Mengatur bayangan navbar ketika halaman digulir
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+      </html>
